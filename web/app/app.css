@@ -93,6 +93,14 @@ nav button[aria-pressed='true'] { background: var(--paper); color: var(--ink); f
 .overlay:has(.tour-card) .tour button:not([aria-pressed='true'], :hover) { padding: 0; }
 .overlay:has(.tour-card) .tour button:not([aria-pressed='true'], :hover) span { display: none; }
 .overlay:has(.tour-card) .consoles { visibility: hidden; }
+/* No room for names: numbers only. */
+@media (max-width: 760px), (max-height: 760px) {
+  .tour button span { display: none; }
+  .tour button, .tour .left button { left: -12px; right: auto; height: 24px; padding: 0; }
+  .tour b { width: 24px; height: 24px; font-size: .9rem; }
+  .tour [aria-pressed='true'] b { background: #ffd166; color: var(--ink); } /* the one the card is about */
+  .tour button::after { content: ''; position: absolute; inset: -5px; } /* easier to tap */
+}
 .tour-card {
   position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(700px, calc(100vw - 16px)); margin: 0 auto;
   display: grid; gap: 8px; padding: 10px 18px 16px; border-top: 5px solid var(--magenta); border-radius: 12px; background: var(--paper);
@@ -244,10 +252,6 @@ kbd { display: inline-block; min-width: 24px; margin-left: 6px; padding: 0 6px; 
   .console.half .words h2 { font-size: 1.1rem; }
   .actions { width: 100%; }
   .actions button { flex: 1; justify-content: center; padding: 8px 10px; }
-  .tour button span { display: none; }
-  .tour button, .tour .left button { left: -12px; right: auto; height: 24px; padding: 0; }
-  .tour b { width: 24px; height: 24px; font-size: .9rem; }
-  .tour button::after { content: ''; position: absolute; inset: -5px; } /* easier to tap */
   .tour-card { bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px 12px 12px; }
   .marker .face { width: 44px; height: 44px; bottom: 36px; }
   .marker.result span { font-size: .95rem; padding: 3px 9px; }
