@@ -103,5 +103,7 @@ run `npm run deps` and `npm run build:wasm`, and commit `web/wasm/`.
 
 Adafruit GFX and SSD1306 and ezButton are BSD, ESP32RotaryEncoder is MIT, and the ESP32
 Arduino core parts are LGPL 2.1. The room photo (`newman_cafeteria`) and desk texture
-(`oak_veneer_01`) are CC0, from Poly Haven. Everything in the published page is listed in
+(`oak_veneer_01`) are CC0, from Poly Haven. The coin sounds
+(`web/app/coins.mp3`) are cut from CC0 recordings on freesound.org: 696745 by Krokulator, 369856 by
+SpliceSound, 400116 by The-Sacha-Rush and 186391 by jeicob22. Everything in the published page is listed in
 `web/public/THIRD_PARTY_NOTICES.txt`, written by `scripts/notices.py`.

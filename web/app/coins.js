@@ -81,7 +81,7 @@ export class Coins {
     this.#move(coin, start - this.#time, [
       { time: 0.75, position: slot.clone().add(vec(0, 0, 4.2)), quaternion: onEdge, arc: 5 },
       { time: 0.14, position: slot.clone().add(vec(0, 0, 1.75)), quaternion: onEdge },
-      { time: 0.1, position: slot.clone().add(vec(0, 0, 1.75)), quaternion: onEdge, done: sound.coin },
+      { time: 0.1, position: slot.clone().add(vec(0, 0, 1.75)), quaternion: onEdge, done: sound.coinIn },
       { time: 0.24, position: slot.clone().add(vec(0, 0, -1.6)), quaternion: onEdge },
     ], () => {
       this.#remove(coin);
@@ -101,7 +101,7 @@ export class Coins {
         { time: 0.45, ...this.#nextPurse(player), arc: 3 },
       ], () => {
         coin.place = 'purse';
-        sound.coinSoft();
+        sound.coinDown();
       });
     });
   }
@@ -135,7 +135,7 @@ export class Coins {
     for (let i = 0; i < REFILL; i++) {
       const place = pursePlace(player, this.count('purse', player));
       const coin = this.#add('purse', player, { ...place, position: place.position.clone().add(vec(0, 9, 3)) });
-      this.#move(coin, i * 0.07, [{ time: 0.35, ...place, fall: true, done: sound.coinSoft }]);
+      this.#move(coin, i * 0.07, [{ time: 0.35, ...place, fall: true, done: sound.coinDown }]);
     }
   }
 
@@ -149,9 +149,9 @@ export class Coins {
     const layer = Math.floor(index / 4) * COIN.h;
     this.#move(coin, 0.03, [
       { time: 0.3, position: vec(rest.position.x * 0.5 + from.x * 0.5, from.y + layer + 0.3, FRONT - 4.4), quaternion: flat(2.2, 0.12, 0.1) },
-      { time: 0.26, ...rest, done: sound.coin },
+      { time: 0.26, ...rest, done: sound.coinOut },
       { time: 0.05, position: rest.position.clone().add(vec(0, 0.12, 0)), quaternion: rest.quaternion },
-      { time: 0.07, ...rest, done: sound.coinSoft },
+      { time: 0.07, ...rest },
     ], () => {
       coin.place = 'tray';
       coin.toTray = false;
@@ -166,14 +166,14 @@ export class Coins {
     const leaning = new THREE.Quaternion().setFromAxisAngle(vec(1, 0, 0), 0.25).multiply(onEdge);
     coin.home = true;
     this.#move(coin, delay + 0.35, [
-      { time: 0.18, position: spout, quaternion: leaning, fall: true, done: sound.coin },
+      { time: 0.18, position: spout, quaternion: leaning, fall: true, done: sound.coinOnMetal },
       { time: 1.1, position: spout, quaternion: leaning },
       { time: 0.3, position: spout.clone().add(vec(0, 1.5, 4)), quaternion: onEdge },
       { time: 0.5, ...this.#nextPurse(player), arc: 2 },
     ], () => {
       coin.place = 'purse';
       coin.home = false;
-      sound.coinSoft();
+      sound.coinDown();
     });
   }
 
