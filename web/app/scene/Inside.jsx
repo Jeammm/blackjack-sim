@@ -13,6 +13,7 @@ import { sound } from '../sound.js';
 import { BLACK, BLUE, BROWN, Breadboard, GREEN, GREY, ORANGE, PURPLE, RED, WHITE, YELLOW, lead, link, top, usbCable } from './Breadboard.jsx';
 import { LEADS } from './CoinAcceptor.jsx';
 import { MOVING } from './Merged.jsx';
+import { PlayerBoards } from './PlayerBoards.jsx';
 import { PowerBank, bankPort } from './PowerBank.jsx';
 import { Box, Card, RoundedBox, Wire } from './parts.jsx';
 
@@ -162,8 +163,8 @@ const WIRES = { 1: creditorWires(1), 2: creditorWires(2) };
 // From each ESP32 to the power bank.
 const usbFrom = (id, d) => usbCable(ESP_ROW, d).map((v, i) => v + BOARDS[id][i]);
 const USB_CABLES = {
-  1: [usbFrom(1, -0.4), usbFrom(1, 0.4), [-14.2, 2.9, 0.4], [-12.6, 2.9, 0.1], [-10.6, 2.3, -1], [-8, 1.5, -2.6], [-6, 0.75, -4.4], [-4.9, 0.7, -5.4], ...bankPort(-1, [3.8, 2.8])],
-  2: [usbFrom(2, -0.4), usbFrom(2, 0.4), [14.2, 2.9, 0.4], [12.6, 2.9, 0.1], [10.6, 2.3, -1], [8, 1.5, -2.6], [5, 0.6, -4.8], [1.8, 0.58, -6.5], [-0.3, 0.75, -6.7], ...bankPort(1, [3.8, 2.8])],
+  1: [usbFrom(1, -0.4), usbFrom(1, 0.4), [-14.2, 2.9, 0.4], [-12.6, 2.9, 0.1], [-10.6, 2.3, -1], [-8, 1.5, -2.6], [-6, 0.75, -4.4], [-5.3, 0.7, -5.1], ...bankPort(-2, [3.8, 2.8])],
+  2: [usbFrom(2, -0.4), usbFrom(2, 0.4), [14.2, 2.9, 0.4], [12.6, 2.9, 0.1], [10.6, 2.3, -1], [8, 1.5, -2.6], [5, 0.6, -4.8], [2.6, 0.58, -6.5], [0.7, 0.75, -6.6], ...bankPort(2, [3.8, 2.8])],
 };
 
 function PowerStrip() {
@@ -203,7 +204,7 @@ export function Electronics() {
   const m = useMaterials();
   const { hatchOpen } = useGame();
   const light = useRef();
-  useAnimate((dt) => settle(light.current, 'intensity', hatchOpen ? 330 : 0, 4, dt));
+  useAnimate((dt) => settle(light.current, 'intensity', hatchOpen ? 520 : 0, hatchOpen ? 4 : 10, dt));
   return (
     <group>
       {[1, 2].map((id) => {
@@ -221,8 +222,9 @@ export function Electronics() {
       <Box size={[1.2, 1.1, 1.1]} material={m.black} position={[JACK.x - BOX.wall - 0.6, JACK.y, JACK.z]} />
       <PowerStrip />
       <PowerBank />
+      <PlayerBoards />
       {[1, 2].map((id) => <Wire key={id} color={id === 1 ? WHITE : '#2b56c8'} radius={0.18} points={USB_CABLES[id]} />)}
-      <pointLight ref={light} position={[0, 23, -9]} color="#fff6ea" intensity={0} distance={60} decay={1.6} />
+      <pointLight ref={light} position={[0, 15, -20]} color="#fff6ea" intensity={0} distance={70} decay={1.6} />
     </group>
   );
 }

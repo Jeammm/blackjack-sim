@@ -174,6 +174,9 @@ try {
     };
     await settled();
     await shot('3d-8-inside', page);
+    await button('Under the lid').click();
+    await settled();
+    await shot('3d-8-under', page);
 
     // Everything in About can be pressed.
     await button('About').click();

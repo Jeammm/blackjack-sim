@@ -1,7 +1,7 @@
 import { useTexture } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import CameraControls from 'camera-controls';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../game.js';
 import { useAnimate } from '../loop.js';
@@ -79,6 +79,8 @@ function Desk() {
 
 function Machine() {
   const { table, botOn, hatchOpen, loop } = useGame();
+  const [ajar, setAjar] = useState(false); // from when the hatch opens until it has swung shut
+  useEffect(() => { if (hatchOpen) setAjar(true); }, [hatchOpen]);
   useEffect(() => loop.wakeShadows()); // whatever changed here is worth a new picture
   const seats = [1, 2].map((id) => ({ id, player: table.players[id], disabled: id === 2 && botOn }));
   return (
@@ -94,11 +96,11 @@ function Machine() {
           </group>
         ))}
       </Merged>
-      <Merged visible={hatchOpen}>
+      <Merged visible={hatchOpen || ajar}>
         {seats.map(({ id }) => <Mechanism key={id} id={id} />)}
         <Electronics />
       </Merged>
-      <BackHatch />
+      <BackHatch onShut={() => setAjar(false)} />
       <CoinPile />
       <Messages />
     </>
@@ -110,9 +112,16 @@ function Camera({ onTouch }) {
   const { camera, gl, events } = useThree();
   const size = useThree((s) => s.size);
   useEffect(() => {
+    const target = new THREE.Vector3();
     const c = new CameraControls(camera, events.connected ?? gl.domElement);
     Object.assign(c, {
       minDistance: 12, maxDistance: 190, maxPolarAngle: 1.53, smoothTime: 0.35, draggingSmoothTime: 0.09, dollySpeed: 0.6,
+    });
+    // Low enough to look up under the lid, but never below the desk.
+    c.addEventListener('update', () => {
+      c.getTarget(target);
+      c.maxPolarAngle = Math.acos(THREE.MathUtils.clamp((4 - target.y) / c.distance, -0.7, 0.04));
+      if (c.polarAngle > c.maxPolarAngle + 0.01) c.rotatePolarTo(c.maxPolarAngle, false); // zoomed out or moved down
     });
     c.addEventListener('controlstart', onTouch);
     controls.current = c;

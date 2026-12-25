@@ -64,10 +64,10 @@ function Game({ table, shown }) {
     if (!camera) return;
     const { position: p, target: t } = VIEWS[name];
     // Step back on narrow windows, so the same things stay in the picture.
-    const width = { machine: 1.25, both: 1.35, inside: 1.2 }[name] ?? 1.05;
+    const width = { machine: 1.25, both: 1.35, inside: 1.2, under: 1.2 }[name] ?? 1.05;
     const back = Math.max(1, width / (innerWidth / innerHeight));
     camera.setLookAt(...p.map((v, i) => t[i] + (v - t[i]) * back), ...t, animate);
-    if (name === 'inside') setHatchOpen(true);
+    if (name === 'inside' || name === 'under') setHatchOpen(true);
     loop.wake();
   }, [loop]);
   const toggleHatch = useCallback(() => setHatchOpen((open) => !open), []);

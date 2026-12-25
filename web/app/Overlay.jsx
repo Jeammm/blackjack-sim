@@ -10,7 +10,7 @@ import { Results } from './Results.jsx';
 import { setMuted, sound } from './sound.js';
 import { useGuides } from './useGuides.js';
 
-const VIEW_BUTTONS = [['follow', 'Follow the game'], ['machine', 'Machine'], ['seat', 'Controller'], ['slot', 'Coin slot'], ['dealer', 'Dealer'], ['inside', 'Inside']];
+const VIEW_BUTTONS = [['follow', 'Follow the game'], ['machine', 'Machine'], ['seat', 'Controller'], ['slot', 'Coin slot'], ['dealer', 'Dealer'], ['inside', 'Inside'], ['under', 'Under the lid']];
 const SEEN = 'blackjack-how-to-play';
 
 const wasSeen = () => {

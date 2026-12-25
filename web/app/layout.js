@@ -58,5 +58,6 @@ export const VIEWS = {
   both: { position: [0.5, 89, 59], target: [0.5, 34.8, -6] },
   slot: { position: [-20, 27, 70], target: [-9.6, 11.8, 12] },
   dealer: { position: [0.4, 46, 10], target: [0, 35.5, -15] },
-  inside: { position: [8, 53, -112], target: [0, 17, -8] },
+  inside: { position: [8, 38, -118], target: [0, 17, -8] },
+  under: { position: [5, 9, -58], target: [0, 23, -7] }, // the players' ESP32s, from below
 };

@@ -35,7 +35,7 @@ export function HowToPlay({ onClose }) {
         <li><b>Win and your bet is doubled.</b> A draw gives it back.</li>
       </ol>
       <p>J, Q and K count as 10. An ace counts as 1, or as 11 when that helps you beat the dealer.</p>
-      <p>You can press the buttons on the machine or the ones in the panel below it. Drag to look around, and scroll or pinch to zoom.</p>
+      <p>You can press the buttons on the machine or the ones in the panel below it. Drag to look around, scroll or pinch to zoom, and drag with the right button or two fingers to move.</p>
       <p className="keys"><kbd>C</kbd> coin <kbd>H</kbd> ready, bet, hit <kbd>S</kbd> stand, cash out <kbd>↑</kbd><kbd>↓</kbd> knob <kbd>T</kbd> take coins</p>
       <form method="dialog"><button className="start">Start playing</button></form>
     </Dialog>

@@ -16,7 +16,7 @@ const { w, h, d, wall } = BOX;
 // Walls stop the mouse, so nothing behind them can be pressed by accident.
 const stop = (event) => event.stopPropagation();
 const SOLID = { onPointerDown: stop, onPointerMove: stop, onClick: stop };
-const HATCH = { x0: -14.6, x1: 14.6, y0: 1.6, y1: 23.4, gap: 0.09 };
+const HATCH = { x0: -14.6, x1: 14.6, y0: 1.6, y1: 26.9, gap: 0.09 };
 
 function ReturnOpening({ id }) {
   const m = useMaterials();
@@ -47,7 +47,7 @@ function ReturnOpening({ id }) {
   );
 }
 
-export function BackHatch() {
+export function BackHatch({ onShut }) {
   const m = useMaterials();
   const { hatchOpen, toggleHatch, loop } = useGame();
   const door = useRef();
@@ -59,6 +59,7 @@ export function BackHatch() {
   useAnimate((dt) => {
     const moving = settle(door.current.rotation, 'y', hatchOpen ? -2.05 : 0, 4, dt); // outwards
     if (moving) loop.wakeShadows();
+    if (moving && !hatchOpen && door.current.rotation.y === 0) onShut();
     return moving;
   });
   return (

@@ -6,7 +6,7 @@ const ROWS = 31; // on each side of the middle one
 
 // Columns 1-5 are right of the channel, counted from it, and -1 to -5 left of it.
 const RAILS = { '-blue': -2.3, '-red': -2.046, '+blue': 2.046, '+red': 2.3 };
-const railHasHole = (row) => (row + ROWS) % 6 !== 5 && Math.abs(row) < 30; // in groups of five
+export const railHasHole = (row) => (row + ROWS) % 6 !== 5 && Math.abs(row) < 30; // in groups of five
 const columnX = (column) => RAILS[column] ?? Math.sign(column) * (0.381 + (Math.abs(column) - 1) * PITCH);
 export function hole(column, row) {
   if (Math.abs(row) > ROWS || (column in RAILS && !railHasHole(row))) throw new Error(`No hole at ${column}, ${row}`);
