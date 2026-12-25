@@ -10,7 +10,7 @@
     "dev": "vite",
     "start": "node scripts/serve.mjs",
     "test": "node --test test/*.test.mjs",
-    "test:browser": "node test/browser.mjs && node test/browser3d.mjs"
+    "test:browser": "node test/pages.mjs && node test/browser.mjs && node test/browser3d.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -24,6 +24,7 @@
     "@fontsource/barlow-semi-condensed": "^5.3.1",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
+    "@vercel/analytics": "2.0.1",
     "camera-controls": "^2.10.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",

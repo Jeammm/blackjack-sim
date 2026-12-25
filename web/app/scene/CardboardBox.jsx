@@ -4,7 +4,7 @@ import { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useGame } from '../game.js';
 import { board, braceCells, braceProfile, braceSheet, plainTube, rectangle } from '../geometry.js';
-import { BOX, BRACES, FRONT, OPENING, PANEL, PLAYERS } from '../layout.js';
+import { BOX, BRACES, FRONT, HATCH, OPENING, PANEL, PLAYERS } from '../layout.js';
 import { useMaterials } from '../materials.js';
 import { settle, useAnimate } from '../loop.js';
 import { usePress } from '../pointer.js';
@@ -16,7 +16,6 @@ const { w, h, d, wall } = BOX;
 // Walls stop the mouse, so nothing behind them can be pressed by accident.
 const stop = (event) => event.stopPropagation();
 const SOLID = { onPointerDown: stop, onPointerMove: stop, onClick: stop };
-const HATCH = { x0: -14.6, x1: 14.6, y0: 1.6, y1: 26.9, gap: 0.09 };
 
 function ReturnOpening({ id }) {
   const m = useMaterials();
@@ -39,8 +38,8 @@ function ReturnOpening({ id }) {
       <Card size={[opening.w + 0.3, 0.2, depth]} material={m.kraftInside} position={[0, -0.1, -depth / 2 - 0.1]} />
       {[-1, 1].map((side) => (
         // The wall on the servo's side stops short, to let its arm in.
-        <Card key={side} size={[0.3, OPENING.h + 1.2, side === inner ? 3.9 : 6]} material={m.kraftInside}
-          position={[side * (opening.w / 2 + 0.2), OPENING.h / 2, side === inner ? -2.3 : -3.35]} rotation-y={side * 0.03} />
+        <Card key={side} size={[0.3, OPENING.h + 1.2, side === inner ? 3.3 : 6]} material={m.kraftInside}
+          position={[side * (opening.w / 2 + 0.2), OPENING.h / 2, side === inner ? -2 : -3.35]} rotation-y={side * 0.03} />
       ))}
       <mesh geometry={flap} material={flapMaterials} position={[0.1, 0.02, 0.62]} rotation={[-0.3, 0, 0.03]} castShadow receiveShadow />
     </group>

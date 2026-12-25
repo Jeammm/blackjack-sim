@@ -8,6 +8,7 @@ import { useGame } from './game.js';
 import { Markers } from './Markers.jsx';
 import { Results } from './Results.jsx';
 import { setMuted, sound } from './sound.js';
+import { Tour } from './Tour.jsx';
 import { useGuides } from './useGuides.js';
 
 const VIEW_BUTTONS = [['follow', 'Follow the game'], ['machine', 'Machine'], ['seat', 'Controller'], ['slot', 'Coin slot'], ['dealer', 'Dealer'], ['inside', 'Inside'], ['under', 'Under the lid']];
@@ -118,6 +119,7 @@ export function Overlay({ label, view, setView, setBotOn, setShowMessages }) {
     <div className="overlay">
       <Markers guides={guides} humans={humans} />
       <Results guides={guides} humans={humans} />
+      <Tour setView={setView} />
       <div className="top">
         <nav className="views" aria-label="Views">
           {VIEW_BUTTONS.map(([name, title]) => (

@@ -59,7 +59,8 @@ export function About({ onClose }) {
       <h3>Built by</h3>
       <ul lang="th">{TEAM.map((name) => <li key={name}>{name}</li>)}</ul>
       <p>
-        <a href={REPO} target="_blank" rel="noreferrer">Firmware and build notes</a>
+        <a href="how.html" target="_blank" rel="noreferrer">How it’s made</a>
+        {' · '}<a href={REPO} target="_blank" rel="noreferrer">Firmware and build notes</a>
         {' · '}<a href={`https://www.youtube.com/watch?v=${VIDEO}`} target="_blank" rel="noreferrer">Watch on YouTube</a>
       </p>
       <p className="credits">

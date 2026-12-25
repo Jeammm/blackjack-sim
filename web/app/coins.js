@@ -1,7 +1,7 @@
 // Every coin on show, and how it moves. Coins are only scenery: money goes in
 // through the simulated acceptor and comes out when the simulated servo pushes.
 import * as THREE from 'three';
-import { ACCEPTOR, COIN, FRONT, OPENING, PLAYERS } from './layout.js';
+import { ACCEPTOR, COIN, FRONT, OPENING, PLAYERS, TUBE } from './layout.js';
 import { seeded } from './random.js';
 import { sound } from './sound.js';
 
@@ -143,7 +143,7 @@ export class Coins {
   #payOut(player) {
     const index = this.list.filter((c) => c.player === player && (c.place === 'tray' || c.toTray)).length;
     const rest = trayPlace(player, index);
-    const from = vec(PLAYERS[player].acceptor[0], OPENING.y + COIN.h / 2 + 0.02, FRONT - 7.6);
+    const from = vec(PLAYERS[player].acceptor[0], OPENING.y + COIN.h / 2 + 0.02, TUBE.z + 0.6);
     const coin = this.#add('moving', player, { position: from, quaternion: flat(0) });
     coin.toTray = true;
     const layer = Math.floor(index / 4) * COIN.h;

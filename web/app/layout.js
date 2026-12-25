@@ -22,7 +22,13 @@ export const PLAYERS = {
 };
 export const JACK = { x: BOX.w / 2, y: 3.9, z: -10.1 }; // the 12 V socket
 export const CABLE_SLOT = { x: BOX.w / 2, y: 2, z: -8.3, w: 2.1, h: 0.75 }; // under the socket, for USB cables
+export const HATCH = { x0: -14.6, x1: 14.6, y0: 1.6, y1: 26.9, gap: 0.09 }; // as seen from behind
 export const OPENING = { y: 1.0, h: 3.6, depth: 7.5 };
+
+// Under each acceptor. The servo stands clear of the tube, and the end of its arm lies in
+// the slot below the tube, behind the coins. From the middle of the tube, in x and z.
+export const TUBE = { r: 1.95, z: FRONT - 7.6, y0: OPENING.y + 0.32, y1: 11.2 };
+export const SERVO = { x: 4, z: 0, turn: -0.3, aim: -1 };
 
 export const CONTROLLER = { w: 14, d: 10, h: 3.3, tilt: 0.025, lift: 0.13 };
 // On a controller's top: x right, z towards the player, from its centre.
@@ -58,6 +64,6 @@ export const VIEWS = {
   both: { position: [0.5, 89, 59], target: [0.5, 34.8, -6] },
   slot: { position: [-20, 27, 70], target: [-9.6, 11.8, 12] },
   dealer: { position: [0.4, 46, 10], target: [0, 35.5, -15] },
-  inside: { position: [8, 38, -118], target: [0, 17, -8] },
+  inside: { position: [0, 38, -118], target: [0, 17, -8] },
   under: { position: [5, 9, -58], target: [0, 23, -7] }, // the players' ESP32s, from below
 };

@@ -62,7 +62,7 @@ function Game({ table, shown }) {
   const flyTo = useCallback((name, animate = true) => {
     const camera = controls.current;
     if (!camera) return;
-    const { position: p, target: t } = VIEWS[name];
+    const { position: p, target: t } = VIEWS[name] ?? name; // a view, or the name of one
     // Step back on narrow windows, so the same things stay in the picture.
     const width = { machine: 1.25, both: 1.35, inside: 1.2, under: 1.2 }[name] ?? 1.05;
     const back = Math.max(1, width / (innerWidth / innerHeight));

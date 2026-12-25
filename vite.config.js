@@ -10,6 +10,6 @@ export default defineConfig({
     emptyOutDir: true,
     target: 'es2022', // top-level await in plain.js
     chunkSizeWarningLimit: 1600,
-    rollupOptions: { input: ['web/index.html', 'web/plain.html'] },
+    rollupOptions: { input: ['web/index.html', 'web/plain.html', 'web/how.html'] },
   },
 });

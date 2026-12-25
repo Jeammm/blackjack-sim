@@ -17,7 +17,8 @@ npm test                            # whole-machine tests, about 3 seconds
 npm run test:browser                # plays rounds in Chromium, saves test/screenshots/
 ```
 
-`/` is the 3D machine and `/plain.html` the same machine as a flat page.
+`/` is the 3D machine, `/plain.html` the same machine as a flat page, and `/how.html` the
+story of how it is made. A browser that cannot draw in 3D is sent to the flat page.
 `?quality=low` draws fewer pixels and coarser shadows, as on phones.
 
 To rebuild the WebAssembly (needs Docker) or the textures (Python with numpy, scipy
@@ -34,7 +35,8 @@ and Pillow): `npm run deps`, then `npm run build:wasm` or `npm run build:texture
 | `scripts/sketch.mjs` | Joins `.ino` files and adds prototypes, like the Arduino builder |
 | `web/sim/` | Clock, radio, buttons, knobs, coin slots and the bot, with no page code |
 | `web/app/` | The 3D machine (react-three-fiber). `layout.js` has every measurement, in cm |
-| `web/plain.*` | The flat page |
+| `web/app/tour.js` | The parts explained in the look inside |
+| `web/plain.*`, `web/how.*` | The flat page, and How it’s made |
 | `scripts/textures.py` | Makes `web/public/tex/` from the photos in `firmware/info/images/` |
 
 **Concurrency.** Each board is its own WebAssembly instance with three tasks, as on
@@ -98,6 +100,9 @@ Vercel builds each push to `main` with `npm run build` and serves `dist/`
 (`vercel.json`). The WebAssembly and the textures are committed, so a build needs
 only Node. To take up a firmware change, update its commit in `scripts/fetch-deps.sh`,
 run `npm run deps` and `npm run build:wasm`, and commit `web/wasm/`.
+
+The published site counts visits with Vercel Web Analytics, which uses no cookies
+(`web/app/analytics.js`). It has to be turned on in the project's Analytics tab.
 
 ## Licences
 

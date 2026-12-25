@@ -78,6 +78,37 @@ nav button[aria-pressed='true'] { background: var(--paper); color: var(--ink); f
 .confetti { position: absolute; inset: 0; width: 100%; height: 100%; }
 @keyframes beckon { from { transform: scale(1.7); opacity: 0; } 60% { opacity: 1; } to { transform: scale(1); } }
 
+/* ----------------------------------------------------------- the look inside */
+.tour { position: absolute; inset: 0; overflow: hidden; }
+.tour > div { position: absolute; top: 0; left: 0; visibility: hidden; }
+.tour button {
+  position: absolute; left: -15px; top: -15px; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 0;
+  border: 0; border-radius: 15px; background: var(--night); color: #fff; font-size: .92rem; font-weight: 600; white-space: nowrap; pointer-events: auto;
+}
+.tour .left button { left: auto; right: -15px; flex-direction: row-reverse; padding: 0 0 0 11px; } /* text away from the middle */
+.tour .side span { position: absolute; transform: translate(-50%, -50%); padding: 2px 10px; border-radius: 6px; background: var(--paper); color: var(--ink); font-weight: 700; white-space: nowrap; }
+.overlay:has(.tour-card) .side { display: none; }
+.tour b { display: grid; place-content: center; width: 30px; height: 30px; border: 2px solid #fff; border-radius: 50%; background: var(--magenta); font-size: 1rem; }
+.tour button:hover, .tour button[aria-pressed='true'] { background: var(--magenta); }
+.overlay:has(.tour-card) .tour button:not([aria-pressed='true'], :hover) { padding: 0; }
+.overlay:has(.tour-card) .tour button:not([aria-pressed='true'], :hover) span { display: none; }
+.overlay:has(.tour-card) .consoles { visibility: hidden; }
+.tour-card {
+  position: absolute; left: 0; right: 0; bottom: calc(14px + env(safe-area-inset-bottom)); width: min(700px, calc(100vw - 16px)); margin: 0 auto;
+  display: grid; gap: 8px; padding: 10px 18px 16px; border-top: 5px solid var(--magenta); border-radius: 12px; background: var(--paper);
+  box-shadow: 0 10px 30px rgba(15, 8, 2, .45); pointer-events: auto; outline: 0;
+}
+.tour-card header, .tour-card footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tour-card header { color: var(--ink-2); font-size: .92rem; }
+.tour-card [role='group'] { display: flex; gap: 6px; }
+.tour-card [aria-pressed='true'] { border-color: var(--magenta); background: var(--magenta); color: #fff; }
+.tour-card h2 { font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.tour-card p { font-size: 1.05rem; }
+.tour-card .latest { padding: 5px 10px; border-radius: 6px; background: var(--paper-2); font-size: .95rem; }
+.tour-card button, .tour-card a { min-height: 36px; padding: 5px 14px; border: 2px solid var(--line); border-radius: 8px; background: #fffaf0; color: inherit; font-weight: 600; text-decoration: none; }
+.tour-card button:disabled { opacity: .45; }
+.tour-card .main { border-color: transparent; background: var(--ink); color: #fff; }
+
 /* ------------------------------------------------------------------- console */
 .consoles {
   position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom));
@@ -169,6 +200,13 @@ kbd { display: inline-block; min-width: 24px; margin-left: 6px; padding: 0 6px; 
 .loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; background: #37302b; color: #f5ebd9; transition: opacity .6s; }
 .loading.done { opacity: 0; pointer-events: none; }
 .loading progress { width: 220px; accent-color: #f0683f; }
+/* Without 3D */
+.flat { display: grid; place-content: center; justify-items: center; gap: 16px; height: 100%; padding: 24px; overflow: auto; color: #f5ebd9; text-align: center; }
+.flat h1 { margin: 0; font-size: 2.2rem; line-height: 1.1; }
+.flat p { max-width: 460px; font-size: 1.15rem; }
+.flat .hint { color: #cbbca4; font-size: 1rem; }
+.flat a { color: #ffc9a3; }
+.flat .start { padding: 13px 28px; border-radius: 9px; background: var(--red); color: #fff; font-size: 1.2rem; font-weight: 700; text-decoration: none; }
 .failed { padding: 24px; color: #f5ebd9; }
 
 @media (min-width: 761px) and (max-width: 1420px) { /* two tidy rows beside the dealer's screen */
@@ -206,6 +244,11 @@ kbd { display: inline-block; min-width: 24px; margin-left: 6px; padding: 0 6px; 
   .console.half .words h2 { font-size: 1.1rem; }
   .actions { width: 100%; }
   .actions button { flex: 1; justify-content: center; padding: 8px 10px; }
+  .tour button span { display: none; }
+  .tour button, .tour .left button { left: -12px; right: auto; height: 24px; padding: 0; }
+  .tour b { width: 24px; height: 24px; font-size: .9rem; }
+  .tour button::after { content: ''; position: absolute; inset: -5px; } /* easier to tap */
+  .tour-card { bottom: calc(8px + env(safe-area-inset-bottom)); padding: 8px 12px 12px; }
   .marker .face { width: 44px; height: 44px; bottom: 36px; }
   .marker.result span { font-size: .95rem; padding: 3px 9px; }
   .messages { top: auto; bottom: 250px; max-height: 26vh; }

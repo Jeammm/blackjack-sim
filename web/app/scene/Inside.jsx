@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { BOARD, hole } from '../breadboard.js';
 import { useGame } from '../game.js';
 import { flutedSides, plainTube } from '../geometry.js';
-import { BOX, FRONT, JACK, OPENING, PLAYERS } from '../layout.js';
+import { BOX, FRONT, JACK, OPENING, PLAYERS, SERVO, TUBE } from '../layout.js';
 import { useMaterials } from '../materials.js';
 import { settle, useAnimate } from '../loop.js';
 import { usePress } from '../pointer.js';
@@ -17,11 +17,7 @@ import { PlayerBoards } from './PlayerBoards.jsx';
 import { PowerBank, bankPort } from './PowerBank.jsx';
 import { Box, Card, RoundedBox, Wire } from './parts.jsx';
 
-const TUBE = { r: 1.95, z: FRONT - 7.6, y0: OPENING.y + 0.32, y1: 11.2 };
-
-
 const BOARDS = { 1: [-15, BOX.wall, -3.5], 2: [15, BOX.wall, -3.5] }; // along the side walls
-const SERVO = { x: 2.6, z: 1.4, turn: 0.8 }; // from the middle of the tube
 
 export function Dispenser({ id }) {
   const m = useMaterials();
@@ -30,8 +26,8 @@ export function Dispenser({ id }) {
   const degrees = useRef(75);
   const [x] = PLAYERS[id].acceptor;
   const side = id === 1 ? 1 : -1; // servos sit towards the middle of the box
-  // At 75 degrees the arm points at the tube, and at 0 past it, towards the tray.
-  const angle = (deg) => -side * (Math.PI - Math.atan2(SERVO.x, SERVO.z) + THREE.MathUtils.degToRad(deg - 75));
+  // At 75 degrees the arm points under the tube, and at 0 to the tray in front.
+  const angle = (deg) => -side * (Math.PI - Math.atan2(SERVO.x, SERVO.z - SERVO.aim) + THREE.MathUtils.degToRad(deg - 75));
   useEffect(() => table.machine.on('servo', (event) => {
     if (event.board !== `creditor${id}`) return;
     if (event.degrees !== degrees.current) sound.servo();
@@ -61,8 +57,8 @@ export function Dispenser({ id }) {
       </mesh>
       <Card size={[3.2, 6.5, 1.3]} material={m.kraft} position={[side * 0.65, 4.3, TUBE.z - 2.7]} />
 
-      {/* SG90 servo beside the tray. Its arm is a bent strip of plastic card that rests
-          under the tube, and swings forward to push the bottom coin into the tray. */}
+      {/* SG90 servo beside the tray. Its arm is a strip of plastic card, bent down
+          beside the tube and then under it. It swings forward to push the bottom coin out. */}
       <group position={[side * SERVO.x, OPENING.y, TUBE.z + SERVO.z]}>
         <group rotation-y={-side * SERVO.turn}>
           <RoundedBox args={[1.2, 1.6, 2.25]} radius={0.06} material={m.servo} position={[0, 0.8, -0.5]} castShadow />
@@ -74,7 +70,7 @@ export function Dispenser({ id }) {
           <Box size={[0.4, 0.14, 1.7]} material={m.white} position={[0, 2.08, 0.75]} />
           <Box size={[0.8, 0.07, 1.6]} material={m.card} position={[0, 2.2, 0.95]} />
           <Box size={[0.8, 2.05, 0.07]} material={m.card} position={[0, 1.2, 1.72]} />
-          <Box size={[1.3, 0.09, 2.3]} material={m.card} position={[0, 0.17, 2.85]} />
+          <Box size={[0.9, 0.09, 3.3]} material={m.card} position={[0, 0.17, 3.35]} />
           {[0.55, 1.05].map((z) => (
             <mesh key={z} material={m.solder} position={[0, 2.26, z]} scale-y={0.5}><sphereGeometry args={[0.15, 12, 8]} /></mesh>
           ))}

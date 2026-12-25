@@ -179,6 +179,19 @@ try {
     };
     await settled();
     await shot('3d-8-inside', page);
+    // The look inside: a card for every part, then back out.
+    await page.getByRole('button', { name: 'Coin acceptor, Player 2' }).click();
+    const card = page.locator('.tour-card');
+    await card.getByRole('heading', { name: 'Coin acceptor' }).waitFor();
+    for (let stops = 2; stops <= 9; stops++) {
+      await card.getByRole('button', { name: /^Next/ }).click();
+      await card.getByText(`${stops} of 9`).waitFor();
+      if (stops <= 6) await card.getByRole('button', { name: 'Player 2', pressed: true }).waitFor(); // still on that side
+    }
+    await settled();
+    await shot('3d-8-tour', page);
+    await page.keyboard.press('Escape');
+    await card.waitFor({ state: 'detached' });
     await button('Under the lid').click();
     await settled();
     await shot('3d-8-under', page);

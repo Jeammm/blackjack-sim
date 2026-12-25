@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Cardboard Blackjack Machine is made</title>
+<meta name="description" content="Five ESP32 boards, a cardboard box and real coins: how the blackjack machine works, and how its original firmware runs in a browser.">
+<meta name="theme-color" content="#f5ebd9">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="jeammm.com">
+<meta property="og:url" content="https://blackjack.jeammm.com/how">
+<meta property="og:title" content="How the Cardboard Blackjack Machine is made">
+<meta property="og:description" content="Five ESP32 boards, a cardboard box and real coins, and how the original firmware runs in a browser.">
+<meta property="og:image" content="https://blackjack.jeammm.com/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="stylesheet" href="how.css">
+<script type="module" src="app/analytics.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div>
+    <h1>A blackjack machine made of cardboard</h1>
+    <p>It takes real coins, deals the cards, and pays you back. We built it for a computer engineering class at Kasetsart University, from five ESP32 boards and a shipping box.</p>
+    <p class="go"><a class="play" href="./">Play it in 3D</a> <a href="https://www.youtube.com/watch?v=K43_0yFJ1xQ">Watch the real one</a></p>
+  </div>
+  <img src="/how/machine.webp" width="1000" height="1150" alt="The real machine: a cardboard box with two controllers on top, two metal coin slots in front, and a small screen on a panel at the back">
+</header>
+
+<main>
+  <section>
+    <h2>Five boards, no wires between them</h2>
+    <p>Each job has its own ESP32, a small computer with a radio. They talk over ESP-NOW, which sends short messages straight from board to board, without a Wi-Fi network.</p>
+    <figure class="wide">
+      <svg viewBox="0 0 760 392" role="img" aria-label="The dealer exchanges messages with both players. Each player exchanges messages with their own coin box.">
+        <defs>
+          <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a81e63"/></marker>
+        </defs>
+        <g fill="none" stroke="#a81e63" stroke-width="2.5" marker-start="url(#tip)" marker-end="url(#tip)">
+          <path d="M296 84 200 152"/><path d="M464 84 560 152"/><path d="M150 236v60"/><path d="M610 236v60"/>
+        </g>
+        <g class="board"><rect x="270" y="6" width="220" height="76" rx="10"/><rect x="30" y="156" width="240" height="76" rx="10"/><rect x="490" y="156" width="240" height="76" rx="10"/><rect x="30" y="300" width="240" height="84" rx="10"/><rect x="490" y="300" width="240" height="84" rx="10"/></g>
+        <g class="name"><text x="380" y="38">Dealer</text><text x="150" y="188">Player 1</text><text x="610" y="188">Player 2</text><text x="150" y="332">Coin box 1</text><text x="610" y="332">Coin box 2</text></g>
+        <g class="what"><text x="380" y="62">runs the game, one screen</text><text x="150" y="212">knob, two buttons, screen</text><text x="610" y="212">knob, two buttons, screen</text><text x="150" y="354">coin acceptor, servo,</text><text x="150" y="373">screen, emergency button</text><text x="610" y="354">coin acceptor, servo,</text><text x="610" y="373">screen, emergency button</text></g>
+        <g class="says"><text x="380" y="130">cards and results</text><text x="380" y="152">ready, bet, hit, stand</text><text x="166" y="262" text-anchor="start">coin in,</text><text x="166" y="282" text-anchor="start">pay out</text><text x="594" y="262" text-anchor="end">coin in,</text><text x="594" y="282" text-anchor="end">pay out</text></g>
+      </svg>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What happens in a round</h2>
+    <ol class="steps">
+      <li><b>Coins.</b> The acceptor sends a pulse for each coin. The coin box counts it and tells the player’s controller: 100 credits.</li>
+      <li><b>Ready.</b> The dealer waits until both players have pressed Ready.</li>
+      <li><b>Bet.</b> The knob sets the bet in steps of 100 credits.</li>
+      <li><b>Play.</b> Hit for another card, or Stand. Once both players stand, the dealer draws to at least 17, or five cards.</li>
+      <li><b>Result.</b> A win pays double. To cash out, a servo pushes real coins out of the box, one for every 100 credits.</li>
+    </ol>
+  </section>
+
+  <section class="photos">
+    <h2>Inside the box</h2>
+    <figure>
+      <img src="/how/inside.webp" width="900" height="1190" loading="lazy" alt="Inside: a black coin acceptor above a cardboard tube, a blue servo beside it, and a breadboard full of wires">
+      <figcaption>A coin falls through the acceptor into the cardboard tube. The blue servo at the bottom pushes coins back out.</figcaption>
+    </figure>
+    <figure>
+      <img src="/how/dealer-board.webp" width="1200" height="763" loading="lazy" alt="The back of the dealer’s panel: an ESP32 on a breadboard, half under a folded piece of cardboard">
+      <figcaption>The dealer’s ESP32, on the back of its panel under a cardboard cover.</figcaption>
+    </figure>
+    <p>Want a closer look? In the 3D machine, choose <a href="./">Inside</a> and press the numbers.</p>
+  </section>
+
+  <section>
+    <h2>The wiring</h2>
+    <div class="wiring">
+      <figure><img src="/how/player-wiring.webp" width="1100" height="718" loading="lazy" alt="Wiring diagram: ESP32 with a rotary knob, a screen and two buttons"><figcaption>Player: knob, screen, two buttons</figcaption></figure>
+      <figure><img src="/how/creditor-wiring.webp" width="1100" height="983" loading="lazy" alt="Wiring diagram: ESP32 with a servo, a coin acceptor, a screen and a button"><figcaption>Coin box: servo, coin acceptor, screen, emergency button</figcaption></figure>
+      <figure><img src="/how/dealer-wiring.webp" width="1100" height="601" loading="lazy" alt="Wiring diagram: ESP32 with a screen"><figcaption>Dealer: just a screen</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>The same firmware, in your browser</h2>
+    <p>The online machine isn’t a remake. It runs the original Arduino code, about 1,600 lines, without a single change. The code is compiled to WebAssembly, and only the hardware underneath it is replaced.</p>
+    <figure class="wide">
+      <svg viewBox="0 0 760 252" role="img" aria-label="On the real machine the firmware runs on an ESP32 chip. In the browser the same firmware runs on a stand-in for the chip.">
+        <g class="board"><rect x="20" y="40" width="340" height="66" rx="10"/><rect x="400" y="40" width="340" height="66" rx="10"/></g>
+        <g class="under"><rect x="20" y="114" width="340" height="130" rx="10"/><rect x="400" y="114" width="340" height="130" rx="10"/></g>
+        <g class="says"><text x="190" y="24">The real machine</text><text x="570" y="24">In the browser</text></g>
+        <g class="name"><text x="190" y="81">Original firmware</text><text x="570" y="81">The same firmware</text></g>
+        <g class="what light"><text x="190" y="146">ESP32 chip</text><text x="190" y="172">Radio</text><text x="190" y="198">Screen, buttons, knob</text><text x="190" y="224">Coin acceptor, servo</text><text x="570" y="146">Simulated tasks and clock</text><text x="570" y="172">Messages passed between five programs</text><text x="570" y="198">3D model you can press and turn</text><text x="570" y="224">3D coins</text></g>
+      </svg>
+    </figure>
+    <ul class="points">
+      <li><b>Five separate boards.</b> Each one runs as its own program. They only know about each other through radio messages, as on the real machine.</li>
+      <li><b>Real screens.</b> The firmware draws with the original display library. A simulated display chip receives the same bytes and lights the same pixels.</li>
+      <li><b>Its own clock.</b> Time is simulated, so the automatic tests can play whole rounds in moments, and get the same result every time.</li>
+      <li><b>Its bugs, too.</b> Let go of Hit at just the wrong moment and you can get more than one card. The real one does that as well.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Built by</h2>
+    <ul class="team" lang="th"><li>ภัทรวรรณ ศิริประเสริฐสุข</li><li>กิตติชัย ตั้งปรัชญาวุธ</li><li>รัชชานนท์ ทวีพงศธร</li><li>วัลลภ วิวิธวรรัตน์</li><li>อธิชา แพรไพรจิตรกุล</li></ul>
+    <p>Department of Computer Engineering, Kasetsart University. The source code is on GitHub: <a href="https://github.com/Jeammm/bid-leaw-ruay-suay-leaw-kunn">the machine’s firmware</a> and <a href="https://github.com/Jeammm/blackjack-sim">the 3D version</a>.</p>
+    <p class="go"><a class="play" href="./">Play it in 3D</a> <a href="plain.html">Flat version</a></p>
+  </section>
+</main>
+</body>
+</html>
