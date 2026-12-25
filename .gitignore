@@ -7,3 +7,4 @@ test/screenshots/
 images.jpeg
 .vercel
 __pycache__/
+.env*
