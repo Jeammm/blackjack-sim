@@ -1,0 +1,9 @@
+node_modules/
+firmware/
+vendor/
+build/
+dist/
+test/screenshots/
+images.jpeg
+.vercel
+__pycache__/
