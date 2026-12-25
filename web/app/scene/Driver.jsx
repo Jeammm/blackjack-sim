@@ -2,20 +2,20 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect } from 'react';
 import { useGame } from '../game.js';
+import { Resolution } from '../resolution.js';
 import { drawScreens } from '../screens.js';
 
 const FRAME_MS = 1000 / 60;
 const MAX_STEP_S = 0.1; // after a stall or a hidden tab, carry on from where we were
-const SLOW_MS = 24;
-const LOWEST_DPR = 1;
 
 export function Driver() {
   const { table, coins, screens, controls, loop } = useGame();
-  const { gl, advance, setDpr } = useThree();
+  const { gl, advance } = useThree();
   const size = useThree((s) => s.size);
   useEffect(() => loop.wakeShadows(), [loop, size]);
   useEffect(() => {
-    let handle, last = performance.now(), slow = 0, wasDrawn = false;
+    const resolution = new Resolution(gl.getPixelRatio());
+    let handle, last = performance.now();
     const tick = (now) => {
       handle = requestAnimationFrame(tick);
       const passed = now - last;
@@ -29,22 +29,14 @@ export function Driver() {
       if (controls.current?.update(dt)) loop.wake();
       const drawn = loop.draw(() => {
         gl.shadowMap.needsUpdate = loop.shadows;
+        resolution.draw(passed);
+        if (gl.getPixelRatio() !== resolution.ratio) gl.setPixelRatio(resolution.ratio);
         advance(now);
       });
-      // If drawing cannot keep up, draw fewer pixels.
-      if (drawn && wasDrawn) slow = passed > SLOW_MS ? slow + 1 : Math.max(0, slow - 0.5);
-      wasDrawn = drawn;
-      if (slow > 20) {
-        slow = 0;
-        const dpr = gl.getPixelRatio();
-        if (dpr > LOWEST_DPR) {
-          setDpr(Math.max(LOWEST_DPR, dpr - 0.25));
-          loop.wake();
-        }
-      }
+      if (!drawn && resolution.rest()) loop.wake(1);
     };
     handle = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(handle);
-  }, [table, coins, screens, controls, loop, gl, advance, setDpr]);
+  }, [table, coins, screens, controls, loop, gl, advance]);
   return null;
 }

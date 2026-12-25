@@ -15,6 +15,16 @@ function* staticMeshes(object) {
   }
 }
 
+// The largest parts of the tree in which nothing ever moves.
+const canMove = (object) => object.userData.moving || object.isInstancedMesh || object.children.some(canMove);
+function* stillParts(object) {
+  for (const child of object.children) {
+    if (canMove(child)) yield* stillParts(child);
+    else yield child;
+  }
+}
+const nothing = () => {};
+
 // The triangles of one material, with only the attributes it needs.
 function piece(geometry, start, count, withColor) {
   const g = new THREE.BufferGeometry();
@@ -52,7 +62,11 @@ function merge(root) {
   });
   for (const mesh of hidden) mesh.visible = false;
   root.add(...merged);
+  // Three.js works out where everything is for every frame. Once is enough for these.
+  const still = [...stillParts(root)];
+  for (const part of still) part.updateMatrixWorld = nothing;
   return () => {
+    for (const part of still) delete part.updateMatrixWorld;
     for (const mesh of hidden) mesh.visible = true;
     for (const mesh of merged) {
       root.remove(mesh);

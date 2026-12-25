@@ -53,6 +53,11 @@ try {
     };
     const look = async (position, target) => {
       await page.evaluate((a) => window.game.controls.current.setLookAt(...a, false), [...position, ...target]);
+      // On a slow computer the next frame, which moves the camera, can take a while.
+      await page.waitForFunction(([x, y, z]) => {
+        const { position: p } = window.game.controls.current.camera;
+        return Math.hypot(p.x - x, p.y - y, p.z - z) < 0.01;
+      }, position, { polling: 100 });
       await page.waitForTimeout(800);
     };
     // Where a point of the machine is on the page.
