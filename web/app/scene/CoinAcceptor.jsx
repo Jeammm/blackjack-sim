@@ -21,12 +21,8 @@ function rounded(w2, h2, r, Type = THREE.Shape) {
   return s;
 }
 
-// Wires, in cm from the back of the cardboard: x, y, and z going into the box.
+// Wires that stay on it, in cm from the back of the cardboard: x, y, and z going into the box.
 const BODY_WIRES = [
-  { color: '#d4261c', points: [[0.9, -0.4, -9.3], [1.6, -1.6, -11.2], [2.6, -6, -12.4], [1.5, -9.5, -12.6], [0.5, -14, -13]] },
-  { color: '#e9e9e6', points: [[0.7, -0.6, -9.3], [1.0, -2.6, -11], [2.0, -7.4, -12], [0.8, -10, -12.8], [1.4, -14, -13.4]] },
-  { color: '#8a8d92', points: [[0.5, -0.8, -9.3], [0.8, -3.2, -10.6], [1.4, -8.2, -11.4], [2.0, -14, -12.6]] },
-  { color: '#17171a', points: [[0.4, -5.6, -9.3], [1.6, -6.4, -10.6], [0.6, -9, -12], [-0.4, -14, -13.2]] },
   // The red loop to the coil, and the tied bundle on top.
   { color: '#d4261c', points: [[1.5, 1.7, -8.2], [2.0, 1.6, -7.1], [2.1, 0.4, -6.5], [2.0, -1.6, -6.2]] },
   ...['#e9cf3a', '#1b49b8', '#e8762b', '#e9cf3a', '#6b4a32'].map((color, i) => ({
@@ -34,6 +30,8 @@ const BODY_WIRES = [
     points: [[1.0, 4.7 + i * 0.05, -4.4], [1.5, 4.7 + i * 0.12, -5.6], [1.4, 4.5 + i * 0.2, -7.2], [1.2, 3.6 + i * 0.16, -7.9 - i * 0.08], [0.7, 2.7, -7.6]],
   })),
 ];
+// Where the four wires to the breadboard leave its circuit board. Inside.jsx plugs them in.
+export const LEADS = { power: [0.9, -0.4, -9.3], coin: [0.7, -0.6, -9.3], count: [0.5, -0.8, -9.3], ground: [0.4, -5.6, -9.3] };
 const LEVER = { tip: [-0.2, -0.85, 0.09], end: [1.3, -2.65, 0.56] };
 // "JY" in raised strokes, centred on the lever's round end.
 const LETTERS = [

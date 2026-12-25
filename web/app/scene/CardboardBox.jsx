@@ -8,6 +8,8 @@ import { BOX, BRACES, FRONT, OPENING, PANEL, PLAYERS } from '../layout.js';
 import { useMaterials } from '../materials.js';
 import { settle, useAnimate } from '../loop.js';
 import { usePress } from '../pointer.js';
+import { DealerBoard, DealerCable } from './DealerBoard.jsx';
+import { PowerInlet } from './PowerInlet.jsx';
 import { Card, Oled } from './parts.jsx';
 
 const { w, h, d, wall } = BOX;
@@ -165,6 +167,7 @@ export function CardboardBox() {
       <group position={[0, h, PANEL.z]} rotation-x={-PANEL.lean}>
         <mesh {...SOLID} geometry={g.panel} material={materials.panel} castShadow receiveShadow />
         <Oled board="dealer" view="dealer" label="Dealer's screen" position={[...PANEL.oled, wall]} rotation-z={0.03} tapeTurn={-0.06} />
+        <DealerBoard />
       </group>
       {BRACES.map((brace) => <Brace key={brace.x} {...brace} />)}
 
@@ -176,6 +179,8 @@ export function CardboardBox() {
           </group>
         );
       })}
+      <PowerInlet />
+      <DealerCable />
       <ReturnOpening id={1} />
       <ReturnOpening id={2} />
     </group>

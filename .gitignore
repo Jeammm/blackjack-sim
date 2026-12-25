@@ -8,3 +8,6 @@ images.jpeg
 .vercel
 __pycache__/
 .env*
+# Photos for reference. They carry the place they were taken.
+IMG_*
+View recent photos.png

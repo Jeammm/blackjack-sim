@@ -1,6 +1,7 @@
 import { useTexture } from '@react-three/drei';
 import { createContext, useContext, useMemo } from 'react';
 import * as THREE from 'three';
+import { breadboardPicture } from './breadboard.js';
 import { BOX } from './layout.js';
 import { seeded } from './random.js';
 
@@ -142,6 +143,9 @@ export function useCreateMaterials(anisotropy) {
     });
 
     const wires = {};
+    const breadboard = new THREE.CanvasTexture(breadboardPicture());
+    breadboard.colorSpace = THREE.SRGBColorSpace;
+    breadboard.anisotropy = anisotropy;
     const tape = tapeMask();
     const film = filmNormal();
     const decal = (map, extra) => standard({ map, transparent: true, depthWrite: false, roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -2, ...extra });
@@ -202,6 +206,7 @@ export function useCreateMaterials(anisotropy) {
       encoderBoard: standard({ map: tex.encoder, roughness: 0.62, envMapIntensity: 0.5 }),
       buttonBoard: standard({ map: tex.button, roughness: 0.62, envMapIntensity: 0.5 }),
       espBoard: standard({ map: tex.esp, roughness: 0.4 }),
+      breadboard: standard({ map: breadboard, roughness: 0.5 }),
       pcbEdge: plastic('#0d1c3c', 0.6),
 
       tapePatch: standard({

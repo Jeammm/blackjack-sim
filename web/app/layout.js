@@ -9,17 +9,19 @@ export const PLAYERS = {
     controller: { position: [-7.1, BOX.h, 1.9], turn: 0.05 },
     acceptor: [-10.1, 17.9],
     opening: { x: -10.9, w: 6.1 },
-    sideScreen: { position: [-BOX.w / 2, 10.4, 1], turn: -Math.PI / 2, tilt: 0.05 },
+    sideScreen: { position: [-BOX.w / 2, 10, -6], turn: -Math.PI / 2, tilt: 0.05 },
     purse: [-22, 15.5],
   },
   2: {
     controller: { position: [9.3, BOX.h, 3.5], turn: -0.07 },
     acceptor: [11.2, 17.7],
     opening: { x: 11.2, w: 6.1 },
-    sideScreen: { position: [BOX.w / 2, 10.4, 1], turn: Math.PI / 2, tilt: -0.04 },
+    sideScreen: { position: [BOX.w / 2, 8.2, -7.8], turn: Math.PI / 2, tilt: -0.04 },
     purse: [22, 15.5],
   },
 };
+export const JACK = { x: BOX.w / 2, y: 3.9, z: -10.1 }; // the 12 V socket
+export const CABLE_SLOT = { x: BOX.w / 2, y: 2, z: -8.3, w: 2.1, h: 0.75 }; // under the socket, for USB cables
 export const OPENING = { y: 1.0, h: 3.6, depth: 7.5 };
 
 export const CONTROLLER = { w: 14, d: 10, h: 3.3, tilt: 0.025, lift: 0.13 };
@@ -56,5 +58,5 @@ export const VIEWS = {
   both: { position: [0.5, 89, 59], target: [0.5, 34.8, -6] },
   slot: { position: [-20, 27, 70], target: [-9.6, 11.8, 12] },
   dealer: { position: [0.4, 46, 10], target: [0, 35.5, -15] },
-  inside: { position: [13, 28, -60], target: [0.5, 11.5, -1] },
+  inside: { position: [8, 53, -112], target: [0, 17, -8] },
 };

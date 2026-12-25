@@ -68,6 +68,10 @@ Sizes and prints come from the photos of the machine, including the coin accepto
 honeycomb-board braces behind the controllers, and the inside. The coins on show are
 scenery: a coin counts once it is in the slot, and coins come out when the simulated
 servo pushes. The purses on the desk refill themselves.
+The wiring inside follows `info/images/creditor_board.png`: `breadboard.js` has the holes,
+and `creditorWires` in `Inside.jsx` says what is plugged in where. The dealer's ESP32 is on the
+back of its panel (`DealerBoard.jsx`). A 12 V socket on Player 2's side feeds the coin acceptors, and a
+power bank on the floor feeds the ESP32s.
 
 **Drawing costs nothing while nothing moves.** `loop.js` draws a frame only when a coin,
 a part, the camera or a screen changes. Parts that never move are merged into one mesh
